@@ -220,8 +220,8 @@ importers:
         version: 2.36.1(three@0.187.0)
     devDependencies:
       '@iconify/json':
-        specifier: ^2.2.565
-        version: 2.2.565
+        specifier: ^2.2.566
+        version: 2.2.566
       '@iconify/tailwind4':
         specifier: ^1.2.3
         version: 1.2.3(tailwindcss@4.3.5)
@@ -645,8 +645,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@iconify/json@2.2.565':
-    resolution: {integrity: sha512-/Zo+DTDCbV+ZYnMyu9/SBSsenJaXBd0xvvwe/GURKis5LUgxoF6b4L/DvXNN0MMiKsXiCmK+Pb25xTbBhHy7KQ==}
+  '@iconify/json@2.2.566':
+    resolution: {integrity: sha512-GKQdrhysx+zWEbK4Q4Ch0waeO26PU/YPPhwt3qnyuWXks7OXwXg5/eo8eNCRWmGtJ5P6mXuB7qJaDn9vvNfFDw==}
 
   '@iconify/tailwind4@1.2.3':
     resolution: {integrity: sha512-z8SKiMHRASJKF/IY//87MF88lcB7ulxh8vlhQXXLWsBkNtOh6ese9R41MyGpQeqXdRvQVt+/fX2glQtHFjQ+MA==}
@@ -4442,7 +4442,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@iconify/json@2.2.565':
+  '@iconify/json@2.2.566':
     dependencies:
       '@iconify/types': 2.0.0
       pathe: 2.0.3
