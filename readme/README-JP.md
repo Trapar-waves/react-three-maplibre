@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/readme/logo.svg" width="56" height="56" alt="Trapar Waves">
+</p>
+
 # @trapar-waves/react-three-maplibre
 
 ![npm version](https://img.shields.io/npm/v/@trapar-waves/react-three-maplibre)
@@ -7,13 +11,16 @@
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Trapar-waves/react-three-maplibre/release.yml)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-blue)
 
----
-
 [English](../README.md) | [中文](./README-CN.md) | [Русский язык](./README-RU.md)
 
-> Three.js、MapLibre、AntV を統合した React ベースのライブラリで、高度な地理空間 3D 可視化を実現します。
+> React Three Fiber、MapLibre、AntV L7 を組み合わせた 3D マップテンプレート。
 
-![react-three-maplibre hero](../assets/readme/hero.svg)
+![React Three MapLibre](../assets/readme/hero.svg)
+
+
+## 🚀 ライブデモ
+
+[trapar-waves.github.io/react-three-maplibre](https://trapar-waves.github.io/react-three-maplibre/)
 
 ![Features](../assets/readme/headers/features.svg)
 
@@ -47,23 +54,19 @@
 
 ### インストール
 
-1. テンプレートを使用して新しいプロジェクトを作成：
+```bash
+pnpm create trapar-waves
+```
 
-   ```bash
-   pnpm create trapar-waves
-   ```
+その他のパッケージマネージャー：
 
-2. プロジェクトディレクトリに移動し、依存関係をインストール：
+```bash
+npm create trapar-waves
+pnpm dlx create-trapar-waves
+bunx create-trapar-waves
+```
 
-   ```bash
-   pnpm install
-   ```
-
-3. 開発サーバーを起動：
-
-   ```bash
-   pnpm dev
-   ```
+次に `react-three-maplibre` テンプレートを選択し、`pnpm install` で依存関係をインストールして `pnpm dev` で起動します。
 
 ![Project Structure](../assets/readme/headers/project-structure.svg)
 
@@ -193,6 +196,29 @@ export default App;
 
 テンプレートは API キー不要の Carto GL スタイル（`src/App.tsx` の `MAP_STYLE_URL`）を既定とします。MapTiler など別プロバイダへ切り替える場合は `mapStyle` を変更し、`.env` / CI で鍵を管理してください。
 
+## 🧹 チェックリスト
+
+- [ ] `package.json` の `name` と `description` を変更する
+- [ ] ページタイトルと favicon を差し替える
+- [ ] `LICENSE` の著作権者を変更する
+- [ ] `release.yml`（npm へ公開されます）と不要な `pages.yml` を削除する
+- [ ] サブパス配下にデプロイする場合は `BASE_PATH` を設定する
+- [ ] サンプルデータを削除する
+
+## 🧭 どれを選ぶか
+
+| テンプレート | こんなときに |
+|---|---|
+| React Tailwind | 最小構成の React + Tailwind ベースが欲しい |
+| React Mantine Tailwind | 既製の Mantine コンポーネントと Tailwind ユーティリティを併用したい |
+| React TanStack | 型安全なルーティングとサーバー状態キャッシュが欲しい |
+| React Ant Design Pro | エンタープライズ向け管理画面の骨組みが欲しい |
+| React Three MapLibre | MapLibre 上で 3D マップを描きたい |
+| React VisGL MapLibre | Deck.gl で大規模な地理空間可視化をしたい |
+| Vue Tailwind | 最小構成の Vue 3 ベースが欲しい |
+| CLI Template | バンドルと色付きログを備えた Node CLI が欲しい |
+| LLM Template | テスト付きの型安全な AI アプリが欲しい |
+
 ![Contributing](../assets/readme/headers/contributing.svg)
 
 コントリビュートを歓迎します！以下の手順に従ってコントリビュートしてください：
@@ -214,5 +240,11 @@ MIT License © 2025 Trapar Waves
 
 ## 🔗 リンク
 
-- **リポジトリ：** [https://github.com/Trapar-waves/react-three-maplibre](https://github.com/Trapar-waves/react-three-maplibre)
-- **Issues：** [https://github.com/Trapar-waves/react-three-maplibre/issues](https://github.com/Trapar-waves/react-three-maplibre/issues)
+- **リポジトリ：** https://github.com/Trapar-waves/react-three-maplibre
+- **Issues：** https://github.com/Trapar-waves/react-three-maplibre/issues
+- **ウェブサイト：** https://trapar-waves.github.io/website/
+- **ドキュメント：** https://trapar-waves.github.io/website/docs/
+
+---
+
+名前は『エウレカセブン』のトラパー・ウェイヴに由来しています。

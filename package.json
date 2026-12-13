@@ -3,14 +3,14 @@
   "type": "module",
   "version": "2.0.2",
   "packageManager": "pnpm@12.28.0",
-  "description": "A React library integrating Three.js and MapLibre for 3D map visualization",
+  "description": "3D map template combining React Three Fiber, MapLibre, and AntV L7.",
   "author": {
     "email": "admin@rikka.cc",
     "name": "Rikka",
     "url": "https://github.com/Muromi-Rikka"
   },
   "license": "MIT",
-  "homepage": "https://github.com/Trapar-waves/react-three-maplibre",
+  "homepage": "https://trapar-waves.github.io/website/templates/react-three-maplibre/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Trapar-waves/react-three-maplibre.git"

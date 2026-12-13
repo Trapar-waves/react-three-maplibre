@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/readme/logo.svg" width="56" height="56" alt="Trapar Waves">
+</p>
+
 # @trapar-waves/react-three-maplibre
 
 ![npm version](https://img.shields.io/npm/v/@trapar-waves/react-three-maplibre)
@@ -7,13 +11,16 @@
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Trapar-waves/react-three-maplibre/release.yml)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-blue)
 
----
-
 [English](../README.md) | [中文](./README-CN.md) | [日本語](./README-JP.md)
 
-> Библиотека на базе React, интегрирующая Three.js, MapLibre и AntV для расширенной геопространственной 3D-визуализации.
+> Шаблон 3D-карт, объединяющий React Three Fiber, MapLibre и AntV L7.
 
-![react-three-maplibre hero](../assets/readme/hero.svg)
+![React Three MapLibre](../assets/readme/hero.svg)
+
+
+## 🚀 Демо
+
+[trapar-waves.github.io/react-three-maplibre](https://trapar-waves.github.io/react-three-maplibre/)
 
 ![Features](../assets/readme/headers/features.svg)
 
@@ -47,23 +54,19 @@
 
 ### Установка
 
-1. Создайте новый проект с помощью шаблона:
+```bash
+pnpm create trapar-waves
+```
 
-   ```bash
-   pnpm create trapar-waves
-   ```
+Другие менеджеры пакетов:
 
-2. Перейдите в директорию проекта и установите зависимости:
+```bash
+npm create trapar-waves
+pnpm dlx create-trapar-waves
+bunx create-trapar-waves
+```
 
-   ```bash
-   pnpm install
-   ```
-
-3. Запустите сервер разработки:
-
-   ```bash
-   pnpm dev
-   ```
+Затем выберите шаблон `react-three-maplibre`, установите зависимости через `pnpm install` и запустите `pnpm dev`.
 
 ![Project Structure](../assets/readme/headers/project-structure.svg)
 
@@ -193,6 +196,29 @@ export default App;
 
 В шаблоне по умолчанию используется стиль Carto GL без API-ключа (`MAP_STYLE_URL` в `src/App.tsx`). Для другого провайдера (например, MapTiler) задайте `mapStyle` и храните ключи в `.env` / CI.
 
+## 🧹 Чек-лист
+
+- [ ] Измените `name` и `description` в `package.json`
+- [ ] Замените заголовок страницы и favicon
+- [ ] Укажите своего правообладателя в `LICENSE`
+- [ ] Удалите `release.yml` (он публикует пакет в npm) и ненужный `pages.yml`
+- [ ] Задайте `BASE_PATH`, если сайт разворачивается по подпути
+- [ ] Удалите демонстрационные данные
+
+## 🧭 Какой шаблон выбрать
+
+| Шаблон | Когда выбирать |
+|---|---|
+| React Tailwind | нужен минимальный каркас React + Tailwind |
+| React Mantine Tailwind | нужны готовые компоненты Mantine вместе с утилитами Tailwind |
+| React TanStack | нужны типобезопасный роутинг и кэш серверного состояния |
+| React Ant Design Pro | нужен корпоративный каркас админки или дашборда |
+| React Three MapLibre | нужны 3D-карты на MapLibre |
+| React VisGL MapLibre | нужна масштабная геовизуализация на Deck.gl |
+| Vue Tailwind | нужен минимальный каркас Vue 3 |
+| CLI Template | нужен CLI на Node с бандлингом и цветными логами |
+| LLM Template | нужно типизированное AI-приложение с тестами |
+
 ![Contributing](../assets/readme/headers/contributing.svg)
 
 Вклад в проект приветствуется и очень ценится! Чтобы внести вклад, следуйте этим шагам:
@@ -214,5 +240,11 @@ MIT License © 2025 Trapar Waves
 
 ## 🔗 Ссылки
 
-- **Репозиторий:** [https://github.com/Trapar-waves/react-three-maplibre](https://github.com/Trapar-waves/react-three-maplibre)
-- **Issues:** [https://github.com/Trapar-waves/react-three-maplibre/issues](https://github.com/Trapar-waves/react-three-maplibre/issues)
+- **Репозиторий:** https://github.com/Trapar-waves/react-three-maplibre
+- **Issues:** https://github.com/Trapar-waves/react-three-maplibre/issues
+- **Сайт:** https://trapar-waves.github.io/website/
+- **Документация:** https://trapar-waves.github.io/website/docs/
+
+---
+
+Название вдохновлено волнами трапар из «Эврики 7» — мы просто делаем шаблоны, которые на них катаются.

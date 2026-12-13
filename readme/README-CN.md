@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/readme/logo.svg" width="56" height="56" alt="Trapar Waves">
+</p>
+
 # @trapar-waves/react-three-maplibre
 
 ![npm version](https://img.shields.io/npm/v/@trapar-waves/react-three-maplibre)
@@ -7,13 +11,16 @@
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Trapar-waves/react-three-maplibre/release.yml)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-blue)
 
----
-
 [English](../README.md) | [日本語](./README-JP.md) | [Русский язык](./README-RU.md)
 
-> 一个基于 React 的库，集成了 Three.js、MapLibre 和 AntV，用于高级地理空间 3D 可视化。
+> 融合 React Three Fiber、MapLibre 与 AntV L7 的 3D 地图模板。
 
-![react-three-maplibre hero](../assets/readme/hero.svg)
+![React Three MapLibre](../assets/readme/hero.svg)
+
+
+## 🚀 在线演示
+
+[trapar-waves.github.io/react-three-maplibre](https://trapar-waves.github.io/react-three-maplibre/)
 
 ![Features](../assets/readme/headers/features.svg)
 
@@ -40,30 +47,26 @@
 
 ![Getting Started](../assets/readme/headers/getting-started.svg)
 
-## 前置条件
+### 前置条件
 
-- Node.js（推荐 >= 18.x）
-- 包管理器（npm、yarn 或 pnpm）
+- Node.js >= 24
+- pnpm、npm 或 bun
 
 ### 安装
 
-1. 使用模板创建新项目：
+```bash
+pnpm create trapar-waves
+```
 
-   ```bash
-   pnpm create trapar-waves
-   ```
+其他包管理器：
 
-2. 导航到项目目录并安装依赖：
+```bash
+npm create trapar-waves
+pnpm dlx create-trapar-waves
+bunx create-trapar-waves
+```
 
-   ```bash
-   pnpm install
-   ```
-
-3. 启动开发服务器：
-
-   ```bash
-   pnpm dev
-   ```
+接着选择 `react-three-maplibre` 模板，用 `pnpm install` 安装依赖，再用 `pnpm dev` 启动。
 
 ![Project Structure](../assets/readme/headers/project-structure.svg)
 
@@ -193,6 +196,29 @@ export default App;
 
 模板默认使用无需 API Key 的 Carto GL 样式（见 `src/App.tsx` 中的 `MAP_STYLE_URL`）。若改用 MapTiler 等需鉴权的服务，请自行设置 `mapStyle` 并通过 `.env` / CI 密钥管理凭据。
 
+## 🧹 使用清单
+
+- [ ] 修改 `package.json` 的 `name` 与 `description`
+- [ ] 替换页面标题与 favicon
+- [ ] 修改 `LICENSE` 中的版权持有人
+- [ ] 删除 `release.yml`（会发布到 npm）与不需要的 `pages.yml`
+- [ ] 部署到子路径时设置 `BASE_PATH`
+- [ ] 清掉示例数据
+
+## 🧭 选哪个
+
+| 模板 | 适用场景 |
+|---|---|
+| React Tailwind | 需要最小的 React + Tailwind 基座 |
+| React Mantine Tailwind | 需要现成的 Mantine 组件与 Tailwind 工具类 |
+| React TanStack | 需要类型安全路由与服务端状态缓存 |
+| React Ant Design Pro | 需要企业级中后台骨架 |
+| React Three MapLibre | 需要基于 MapLibre 的 3D 地图 |
+| React VisGL MapLibre | 需要 Deck.gl 大规模地理可视化 |
+| Vue Tailwind | 需要最小的 Vue 3 基座 |
+| CLI Template | 需要带打包与彩色日志的 Node CLI |
+| LLM Template | 需要带测试的类型化 AI 应用 |
+
 ![Contributing](../assets/readme/headers/contributing.svg)
 
 欢迎贡献，非常感谢！请按照以下步骤贡献：
@@ -214,5 +240,11 @@ MIT License © 2025 Trapar Waves
 
 ## 🔗 链接
 
-- **仓库：** [https://github.com/Trapar-waves/react-three-maplibre](https://github.com/Trapar-waves/react-three-maplibre)
-- **Issues：** [https://github.com/Trapar-waves/react-three-maplibre/issues](https://github.com/Trapar-waves/react-three-maplibre/issues)
+- **仓库：** https://github.com/Trapar-waves/react-three-maplibre
+- **Issues：** https://github.com/Trapar-waves/react-three-maplibre/issues
+- **网站：** https://trapar-waves.github.io/website/
+- **文档：** https://trapar-waves.github.io/website/docs/
+
+---
+
+名字取自《交响诗篇》中的 trapar 波——我们只是造一些能乘上它们的模板。
