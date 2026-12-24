@@ -9,6 +9,13 @@ trustPolicyExclude:
 
 shellEmulator: true
 
+overrides:
+  tinypool: 2.1.2
+  katex: 0.18.2
+  domutils: 4.1.0
+  css-what: 8.1.0
+  "@antv/l7-maps>maplibre-gl": 5.24.1
+
 allowBuilds:
   core-js: true
 
