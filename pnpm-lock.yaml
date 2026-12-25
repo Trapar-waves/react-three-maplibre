@@ -186,7 +186,7 @@ overrides:
   katex: 0.18.2
   domutils: 4.1.0
   css-what: 8.1.0
-  '@antv/l7-maps>maplibre-gl': 5.24.1
+  '@antv/l7-maps>maplibre-gl': 5.24.2
 
 importers:
 
@@ -2888,8 +2888,8 @@ packages:
   mapbox-gl@3.37.1:
     resolution: {integrity: sha512-C/Xil82aedkUNJve/VMZXCD4m0DvZ2Oi3l3qrok6i+5C2sUAvQtv20wVPmS80JZBN05BQWFEYvCgQ/95M0tmIQ==}
 
-  maplibre-gl@5.24.1:
-    resolution: {integrity: sha512-HyiYBwtsbk3L1n1EPLJHWqdoyMiF80n7tEYXFZyu2m1TjvaNx6KMLiFeDdmszt1/mq2zvsR1TJuX/NMu5BonXQ==}
+  maplibre-gl@5.24.2:
+    resolution: {integrity: sha512-DDk/s+91kHQ7FTz967meLpVdb1+H0g8Sn6izPaT7Mlm2LUcOk+VqcMjiTxoMuWsnvTnrkcIEgDSx7hIVAcqWWQ==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
   maplibre-gl@6.23.1:
@@ -3965,7 +3965,7 @@ snapshots:
       eventemitter3: 4.0.7
       gl-matrix: 3.4.4
       mapbox-gl: 1.13.3
-      maplibre-gl: 5.24.1
+      maplibre-gl: 5.24.2
       pmtiles: 2.11.0
       viewport-mercator-project: 6.2.3
 
@@ -6726,7 +6726,7 @@ snapshots:
 
   mapbox-gl@3.37.1: {}
 
-  maplibre-gl@5.24.1:
+  maplibre-gl@5.24.2:
     dependencies:
       '@mapbox/jsonlint-lines-primitives': 2.0.3
       '@mapbox/point-geometry': 1.1.0
