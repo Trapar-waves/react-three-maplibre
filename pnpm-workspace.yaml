@@ -10,7 +10,7 @@ trustPolicyExclude:
 shellEmulator: true
 
 overrides:
-  tinypool: 2.1.2
+  tinypool: 2.2.0
   katex: 0.18.2
   domutils: 4.1.0
   css-what: 8.1.0
