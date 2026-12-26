@@ -183,7 +183,7 @@ settings:
 
 overrides:
   tinypool: 2.2.0
-  katex: 0.19.2
+  katex: 0.19.3
   domutils: 4.1.2
   css-what: 8.1.0
   '@antv/l7-maps>maplibre-gl': 5.24.2
@@ -2727,8 +2727,8 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
-  katex@0.19.2:
-    resolution: {integrity: sha512-4r4PIvWU9ocypqm5oshBhZlpaXLcZe0Xij7w8bdryFC0XPpa2iBt6RrojtnrcpeWMQeMKTjscLRzsMnj6LMl3g==}
+  katex@0.19.3:
+    resolution: {integrity: sha512-4iKRB0YN9h4gtFxOWZWS/Xhsn3+H7ltGNOcba6xU+TJVpqPmW3F8ExZtfJHiAZsbXUonadt9JNXRxxf6cvExzA==}
     hasBin: true
 
   kdbush@3.0.0:
@@ -6562,7 +6562,7 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
-  katex@0.19.2:
+  katex@0.19.3:
     dependencies:
       commander: 15.1.0
 
@@ -7008,7 +7008,7 @@ snapshots:
     dependencies:
       '@types/katex': 0.16.8
       devlop: 1.1.0
-      katex: 0.19.2
+      katex: 0.19.3
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
