@@ -28,8 +28,13 @@ const isEnableRsdoctor = Boolean(process.env.RSDOCTOR);
 const isEnableTurboConsole = process.env.NODE_ENV === "development";
 
 export default defineConfig({
+  output: {
+    ...(isUseSubpath && { assetPrefix: basePath }),
+    copy: [
+      { from: "./node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs" },
+    ],
+  },
   ...(isUseSubpath && {
-    output: { assetPrefix: basePath },
     server: { base: basePath },
   }),
   performance: {

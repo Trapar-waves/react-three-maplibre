@@ -32,7 +32,7 @@
 - **Fast Development Workflow:** Utilizes `rsbuild` for optimized builds and efficient development server performance.
 - **Rich Component Library:** Integrates with `three-stdlib` and `@react-three/drei` for reusable Three.js utilities and components.
 - **Map Interactivity:** Implements `react-map-gl` for interactive map controls and client-side navigation in geospatial contexts.
-- **AntV Enhancements:** Incorporates `@antv/l7-maps` for additional map layering capabilities and visualization tools.
+- **AntV Enhancements:** Uses `@antv/l7` 3.0 with the MapLibre instance and config-driven `point` layers; builds the layer `DataTable` with `apache-arrow`.
 
 ![Tech Stack](assets/readme/headers/tech-stack.svg)
 
@@ -91,13 +91,15 @@ Here's a simple example of how to use the components provided by this template:
 
 ```tsx
 // App.tsx
+import type { DataTable } from "@antv/l7";
 import type { ReactNode } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
-import { PointLayer, Scene } from "@antv/l7";
-import { MapLibre } from "@antv/l7-maps";
+import { Map as L7Map } from "@antv/l7";
 import { Box, Stats } from "@react-three/drei";
 import { extend } from "@react-three/fiber";
-import { useRef } from "react";
+import { Field, FixedSizeList, Float64, Table, vectorFromArray } from "apache-arrow";
+import { setWorkerUrl } from "maplibre-gl";
+import { useEffect, useRef } from "react";
 import Map from "react-map-gl/maplibre";
 import { Canvas } from "react-three-map/maplibre";
 import { LineMaterial, LineSegments2, LineSegmentsGeometry } from "three-stdlib";
@@ -116,40 +118,58 @@ const latLon = {
   latitude: 31.215175,
   longitude: 121.417463,
 };
-const MAPTILER_KEY = import.meta.env.PUBLIC_MAPTILER_KEY;
+const MAP_STYLE_URL = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+const POINT_GEOMETRY_TYPE = new FixedSizeList(2, new Field("xy", new Float64()));
+
+setWorkerUrl("/maplibre-gl-worker.mjs");
+
+function csvToPointTable(csv: string): DataTable {
+  const coordinates: [number, number][] = [];
+  for (const line of csv.trim().split(/\r?\n/).slice(1)) {
+    const [latitude, longitude] = line.split(",").map(Number);
+    if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+      coordinates.push([longitude, latitude]);
+    }
+  }
+  const geometry = vectorFromArray(coordinates, POINT_GEOMETRY_TYPE);
+  const arrow = new Table({ geometry });
+  return { arrow, geometryColumn: "geometry", length: arrow.numRows };
+}
 
 function App() {
   const ref = useRef<HTMLDivElement>(null!);
   const mapRef = useRef<MapRef>(null!);
-  function initL7() {
-    if (mapRef.current) {
-      const scene = new Scene({
-        id: "map",
-        map: new MapLibre({
-          mapInstance: mapRef.current.getMap(),
-        }),
-      });
-      scene.on("loaded", () => {
-        fetch("/BElVQFEFvpAKzddxFZxJ.txt")
-          .then(res => res.text())
-          .then((data) => {
-            const pointLayer = new PointLayer({
-              blend: "additive",
-            })
-              .source(data, {
-                parser: {
-                  type: "csv",
-                  y: "lat",
-                  x: "lng",
-                },
-              })
-              .size(0.5)
-              .color("#080298");
+  const l7MapRef = useRef<L7Map | null>(null);
 
-            scene.addLayer(pointLayer);
-          });
-      });
+  useEffect(() => {
+    return () => {
+      l7MapRef.current?.destroy();
+      l7MapRef.current = null;
+    };
+  }, []);
+
+  function initL7() {
+    if (!mapRef.current) {
+      return;
     }
+    const l7Map = new L7Map({
+      map: mapRef.current.getMap(),
+    });
+    l7MapRef.current = l7Map;
+    void (async () => {
+      await l7Map.ready;
+      const response = await fetch("/BElVQFEFvpAKzddxFZxJ.txt");
+      if (!response.ok) {
+        return;
+      }
+      await l7Map.addLayer({
+        data: csvToPointTable(await response.text()),
+        fill: "#080298",
+        id: "points",
+        radius: 0.5,
+        type: "point",
+      });
+    })();
   }
   return (
     <div className="h-screen w-screen relative overflow-hidden" ref={ref}>
@@ -161,12 +181,12 @@ function App() {
           zoom: 11,
           pitch: 64.88,
         }}
-        mapStyle={`https://api.maptiler.com/maps/streets/style.json?key=${MAPTILER_KEY}`}
+        mapStyle={MAP_STYLE_URL}
         onLoad={initL7}
       >
         <Stats className="stats" parent={ref} />
 
-        <Canvas {...latLon}>
+        <Canvas {...latLon} overlay>
           <hemisphereLight
             args={["#ffffff", "#60666C"]}
             position={[1, 4.5, 3]}
@@ -187,19 +207,15 @@ export default App;
 This example demonstrates:
 
 - Creating a MapLibre GL map with `react-map-gl`
-- Integrating AntV L7 for geospatial data visualization
+- Integrating AntV L7 3.0 point layers through an existing MapLibre instance
 - Using React Three Fiber and Drei for 3D rendering
 - Positioning 3D objects relative to the map using `react-three-map`
 
-### Environment Variables
+> MapLibre GL v6 loads `maplibre-gl-worker.mjs` relative to the bundled script. This template copies `node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs` to the build root via `output.copy` in `rsbuild.config.ts` and calls `setWorkerUrl(publicAssetUrl("maplibre-gl-worker.mjs"))` so subpath deployments keep working.
 
-To use map services like MapTiler, you'll need to set up environment variables. Create a `.env` file in your project root:
+### Map Styles
 
-```
-PUBLIC_MAPTILER_KEY=your_maptiler_api_key_here
-```
-
-Make sure to add `.env` to your `.gitignore` to keep your keys secure.
+The default Carto Basemaps GL style requires no API key. To use another provider, update `MAP_STYLE_URL` in `src/app.tsx` and add any required variable to `environments/.env`; public variables are injected at build time through `loadEnv` in `rsbuild.config.ts`.
 
 ## 🧹 Checklist
 
