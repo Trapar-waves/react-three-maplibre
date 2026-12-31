@@ -1,6 +1,14 @@
 @import 'tailwindcss';
 @import "maplibre-gl/dist/maplibre-gl.css";
 @plugin "@iconify/tailwind4";
-.l7-scene{
-    top: 0;
+
+/* L7 appends its canvas directly to the MapLibre container with inline z-index 2.
+   Keep it above the basemap canvas but below the react-three-map overlay. */
+.maplibregl-map > canvas {
+  z-index: 1 !important;
+}
+
+/* react-three-map appends its overlay wrapper inside the MapLibre canvas container. */
+.maplibregl-canvas-container > div {
+  z-index: 2;
 }
