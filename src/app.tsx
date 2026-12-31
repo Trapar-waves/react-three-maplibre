@@ -1,10 +1,12 @@
+import type { DataTable } from "@antv/l7";
 import type { ReactNode } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
-import { PointLayer, Scene } from "@antv/l7";
-import { MapLibre } from "@antv/l7-maps";
+import { Map as L7Map } from "@antv/l7";
 import { Box, Stats } from "@react-three/drei";
 import { extend } from "@react-three/fiber";
-import { useRef } from "react";
+import { Field, FixedSizeList, Float64, Table, vectorFromArray } from "apache-arrow";
+import { setWorkerUrl } from "maplibre-gl";
+import { useEffect, useRef } from "react";
 import Map from "react-map-gl/maplibre";
 import { Canvas } from "react-three-map/maplibre";
 import { LineMaterial, LineSegments2, LineSegmentsGeometry } from "three-stdlib";
@@ -24,6 +26,35 @@ const latLon = {
   longitude: 121.417463,
 };
 
+const POINT_GEOMETRY_TYPE = new FixedSizeList(2, new Field("xy", new Float64()));
+
+function csvToPointTable(csv: string): DataTable {
+  const lines = csv.split(/\r?\n/);
+  const coordinates: [number, number][] = [];
+  for (let index = 1; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!line) {
+      continue;
+    }
+    const separator = line.indexOf(",");
+    if (separator === -1) {
+      continue;
+    }
+    const latitude = Number(line.slice(0, separator));
+    const longitude = Number(line.slice(separator + 1));
+    if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+      coordinates.push([longitude, latitude]);
+    }
+  }
+  const geometry = vectorFromArray(coordinates, POINT_GEOMETRY_TYPE);
+  const arrow = new Table({ geometry });
+  return {
+    arrow,
+    geometryColumn: "geometry",
+    length: arrow.numRows,
+  };
+}
+
 /**
  * Carto 托管的 MapLibre GL 矢量底图，无需 API Key（使用请遵守 https://carto.com/basemaps/ 条款）。
 */
@@ -39,6 +70,8 @@ function publicAssetUrl(filename: string): string {
 
 const HOMEPAGE = "https://github.com/Trapar-waves/react-three-maplibre";
 const LOGOS_SET_URL = "https://icon-sets.iconify.design/logos/";
+
+setWorkerUrl(publicAssetUrl("maplibre-gl-worker.mjs"));
 
 interface TechPill {
   iconClass: string;
@@ -61,7 +94,7 @@ const techStack: TechPill[] = [
 ];
 
 const readmeFeatures: string[] = [
-  "MapLibre 与 AntV L7 组合，自定义地图与点层渲染。",
+  "MapLibre 与 AntV L7 3.0 组合，自定义地图与点层渲染。",
   "@react-three/fiber、drei 将 Three.js 以声明式接入 React。",
   "react-three-map 与 MapLibre 视口同步；Canvas 使用 overlay 模式使 Three 叠在 L7 点层之上。",
   "Tailwind CSS 快速布局与面板样式。",
@@ -78,41 +111,48 @@ const readmeTechNote = "演示使用 @react-three/drei 的 Stats；生产可按�
 function App() {
   const divReference = useRef<HTMLDivElement>(null!);
   const mapReference = useRef<MapRef>(null!);
+  const l7MapReference = useRef<L7Map | null>(null);
+
+  useEffect(() => {
+    return () => {
+      l7MapReference.current?.destroy();
+      l7MapReference.current = null;
+    };
+  }, []);
+
   function initL7() {
     if (!mapReference.current) {
       return;
     }
 
-    const scene = new Scene({
-      id: "map",
-      map: new MapLibre({
-        mapInstance: mapReference.current.getMap(),
-      }),
+    l7MapReference.current?.destroy();
+    const l7Map = new L7Map({
+      map: mapReference.current.getMap(),
     });
-    scene.on("loaded", async () => {
+    l7MapReference.current = l7Map;
+
+    void (async () => {
       try {
+        await l7Map.ready;
         const response = await fetch(publicAssetUrl("BElVQFEFvpAKzddxFZxJ.txt"));
-        if (!response.ok) {
+        if (!response.ok || l7MapReference.current !== l7Map) {
           return;
         }
-        const data = await response.text();
-        const pointLayer = new PointLayer({
-          blend: "additive",
-        })
-          .source(data, {
-            parser: {
-              type: "csv",
-              x: "lng",
-              y: "lat",
-            },
-          })
-          .size(0.5)
-          .color("#080298");
-
-        scene.addLayer(pointLayer);
+        const data = csvToPointTable(await response.text());
+        if (l7MapReference.current !== l7Map) {
+          return;
+        }
+        await l7Map.addLayer({
+          data,
+          fill: "#080298",
+          id: "points",
+          radius: 0.5,
+          type: "point",
+          zIndex: 1,
+        });
       }
       catch {}
-    });
+    })();
   }
   return (
     <div className="h-screen w-screen relative overflow-hidden" ref={divReference}>
